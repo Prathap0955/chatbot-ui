@@ -5,7 +5,7 @@ export default function Composer({ input, setInput, canSend, onSend, onKeyDown }
         value={input}
         onChange={(e) => setInput(e.target.value)}
         onKeyDown={onKeyDown}
-        placeholder={"Type your message and press Enter"}
+        placeholder={"Ask anything..."}
         rows={2}
       />
       <button className="send-btn" onClick={onSend} disabled={!canSend} aria-label="Send message">

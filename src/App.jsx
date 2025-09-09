@@ -4,14 +4,14 @@ import "./App.css";
 import Header from "./components/Header.jsx";
 import Messages from "./components/Messages.jsx";
 import Composer from "./components/Composer.jsx";
+import ScrollToTop from "./components/ScrollToTop.jsx";
 
 // Backend endpoint (your server handles Gemini)
 const BACKEND_URL = (import.meta.env.VITE_BACKEND_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
 function App() {
-  const [userName] = useState("");
   const [messages, setMessages] = useState([
-    { role: "assistant", content: "Hi! Ask me anything." },
+    { role: "ini", content: "Hi! Ask me anything." },
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -85,56 +85,31 @@ function App() {
     }
   }
 
-  function handleOpenAuth() {
-    setIsAuthOpen(true);
-  }
-
-  function handleCloseAuth() {
-    setIsAuthOpen(false);
-  }
-
-  function handleOpenSignup() {
-    setIsSignupOpen(true);
-  }
-
-  function handleCloseSignup() {
-    setIsSignupOpen(false);
-  }
-
-  function handleLoginSubmit(e) {
-    e.preventDefault();
-    const value = userName.trim();
-    if (!value) return;
-    localStorage.setItem("chat_username", value);
-    setIsLoggedIn(true);
-    setIsAuthOpen(false);
-  }
-
-  function handleLogout() {
-    localStorage.removeItem("chat_username");
-    setIsLoggedIn(false);
-    setUserName("");
-  }
-
   return (
     <div className="app">
       <Header onClear={handleClear} canClear={canClear} />
 
-      <Messages messages={messages} isLoading={isLoading} ref={messagesEndRef} />
+      <div className="app-content">
+        <Messages messages={messages} isLoading={isLoading} ref={messagesEndRef} />
 
-      <Composer
-        input={input}
-        setInput={setInput}
-        canSend={canSend}
-        onSend={handleSend}
-        onKeyDown={handleKeyDown}
-      />
+        {error && (
+          <div className="error" role="alert">
+            {error}
+          </div>
+        )}
+      </div>
 
-      {error && (
-        <div className="error" role="alert">
-          {error}
-        </div>
-      )}
+      <div className="floating-footer">
+        <Composer
+          input={input}
+          setInput={setInput}
+          canSend={canSend}
+          onSend={handleSend}
+          onKeyDown={handleKeyDown}
+        />
+      </div>
+
+      <ScrollToTop />
 
       {/* Auth removed */}
     </div>
